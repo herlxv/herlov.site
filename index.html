@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soluciones digitales con precios a la vista — [Nombre de la agencia]</title>
+<meta name="description" content="Webs, tiendas, sistemas y automatizaciones para negocios que ya facturan. Armá tu propuesta online, por marca, con el total al instante.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS — tema claro por defecto, oscuro vía prefers-color-scheme
+   ============================================================ */
+:root{
+  --papel:#F2F3EE;
+  --papel-2:#EBEDE5;
+  --carta:#FAFBF7;
+  --tinta:#141B16;
+  --tinta-2:#535E55;
+  --tinta-3:#8B948C;
+  --linea:#D9DCD1;
+  --linea-fuerte:#B9BFB1;
+  --verde:#146B45;
+  --verde-hi:#0E5434;
+  --verde-tinte:rgba(20,107,69,.08);
+  --verde-tinte-2:rgba(20,107,69,.14);
+  --alerta:#B4540A;
+  --sombra:0 1px 2px rgba(20,27,22,.05), 0 12px 32px -18px rgba(20,27,22,.22);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --papel:#101511;
+    --papel-2:#0B0F0C;
+    --carta:#161C17;
+    --tinta:#E8ECE4;
+    --tinta-2:#A9B2A8;
+    --tinta-3:#6E7870;
+    --linea:#242B24;
+    --linea-fuerte:#39433A;
+    --verde:#4CAF7D;
+    --verde-hi:#63C593;
+    --verde-tinte:rgba(76,175,125,.10);
+    --verde-tinte-2:rgba(76,175,125,.17);
+    --alerta:#E08A45;
+    --sombra:0 1px 2px rgba(0,0,0,.3), 0 12px 32px -18px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  background:var(--papel);color:var(--tinta);
+  font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--verde);color:var(--papel)}
+a{color:inherit}
+h1,h2,h3{
+  font-family:'Archivo',sans-serif;
+  font-variation-settings:'wdth' 112;
+  font-weight:780;letter-spacing:-.015em;line-height:1.03;
+  text-wrap:balance;
+}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+
+/* etiqueta técnica: la "voz" mono del sistema */
+.kicker{
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--verde);
+  display:flex;align-items:center;gap:10px;
+}
+.kicker::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  border:1.5px solid var(--verde);flex:none;
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:transparent;border-bottom:1px solid transparent;
+  transition:background .25s, border-color .25s, backdrop-filter .25s;
+}
+nav.solid{
+  background:color-mix(in srgb, var(--papel) 88%, transparent);
+  backdrop-filter:blur(14px);border-bottom-color:var(--linea);
+}
+.nav-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px}
+.logo-box{
+  width:38px;height:38px;border:1.5px dashed var(--tinta-3);
+  display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;
+  font-size:8.5px;font-weight:600;color:var(--tinta-3);letter-spacing:.08em;flex:none;
+}
+.logo-name{font-family:'Archivo';font-variation-settings:'wdth' 112;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.spacer{flex:1}
+.nav-link{
+  font-size:14px;font-weight:500;color:var(--tinta-2);text-decoration:none;
+  padding:8px 12px;display:none;
+}
+.nav-link:hover{color:var(--tinta)}
+@media(min-width:760px){.nav-link{display:block}}
+.nav-cta{
+  background:var(--verde);color:#F4F7F2;border:0;padding:11px 20px;
+  font-weight:600;font-size:14px;cursor:pointer;font-family:'Instrument Sans';
+  text-decoration:none;transition:background .15s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--verde-hi)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--linea)}
+.hero-in{
+  max-width:1200px;margin:0 auto;padding:150px 24px 0;
+  display:grid;grid-template-columns:1fr;gap:40px;align-items:center;
+}
+@media(min-width:920px){
+  .hero-in{grid-template-columns:minmax(0,10fr) minmax(0,9fr);padding:170px 24px 0;gap:24px}
+}
+.hero h1{font-size:clamp(38px,5.6vw,68px)}
+.hero h1 .verde{color:var(--verde)}
+.hero .lede{
+  color:var(--tinta-2);font-size:clamp(16px,1.7vw,18.5px);max-width:520px;margin-top:26px;
+}
+.hero .lede b{color:var(--tinta);font-weight:600}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:18px;margin-top:38px;align-items:center}
+.btn-main{
+  background:var(--verde);color:#F4F7F2;border:0;padding:18px 30px;
+  font-weight:600;font-size:16.5px;cursor:pointer;font-family:'Instrument Sans';
+  text-decoration:none;display:inline-flex;align-items:center;gap:12px;
+  transition:background .15s, transform .15s;box-shadow:var(--sombra);
+}
+.btn-main:hover{background:var(--verde-hi);transform:translateY(-1px)}
+.btn-main .arr{transition:transform .15s;font-family:'IBM Plex Mono'}
+.btn-main:hover .arr{transform:translateX(4px)}
+.btn-main:focus-visible,.nav-cta:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.btn-sub{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--tinta-2);line-height:1.8;letter-spacing:.02em}
+.btn-sub b{color:var(--tinta);font-weight:600;display:block}
+
+/* canvas de nodos */
+.hero-vis{position:relative;min-height:340px;align-self:stretch}
+@media(min-width:920px){.hero-vis{min-height:520px}}
+#nodos{position:absolute;inset:0;width:100%;height:100%}
+
+/* franja de hechos, bajo el hero */
+.hechos{
+  max-width:1200px;margin:64px auto 0;padding:0 24px;
+}
+.hechos-in{
+  border-top:1px solid var(--linea);
+  display:grid;grid-template-columns:1fr;gap:0;
+}
+@media(min-width:760px){.hechos-in{grid-template-columns:repeat(4,1fr)}}
+.hecho{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--tinta-2);
+  padding:20px 4px;display:flex;gap:10px;align-items:baseline;letter-spacing:.01em;
+  border-bottom:1px solid var(--linea);
+}
+@media(min-width:760px){.hecho{border-bottom:0}}
+.hecho i{font-style:normal;color:var(--verde);font-weight:600}
+
+/* ============================================================
+   SECCIONES
+   ============================================================ */
+.wrap{max-width:1200px;margin:0 auto;padding:110px 24px}
+.sec-head{max-width:680px}
+.sec-t{font-size:clamp(30px,3.8vw,48px);margin-top:18px}
+.sec-d{color:var(--tinta-2);margin-top:18px;font-size:17px;max-width:560px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---- catálogo: qué construimos ---- */
+.cat-grid{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);margin-top:56px;grid-template-columns:1fr}
+@media(min-width:820px){.cat-grid{grid-template-columns:1fr 1fr}}
+.ccard{background:var(--carta);padding:34px 30px 30px;position:relative;transition:background .2s}
+.ccard:hover{background:var(--papel-2)}
+.ccard .ref{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--tinta-3);
+  letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:22px;
+}
+.ccard .ref .desde{color:var(--verde)}
+.ccard h3{font-size:23px;margin-bottom:10px}
+.ccard p{color:var(--tinta-2);font-size:15px;max-width:430px}
+.ccard .out{
+  margin-top:24px;padding-top:16px;border-top:1px dashed var(--linea-fuerte);
+  font-size:14px;color:var(--tinta);display:flex;gap:10px;align-items:flex-start;font-weight:500;
+}
+.ccard .out::before{content:'●';color:var(--verde);font-size:9px;line-height:2.2;flex:none}
+.ccard .demo{margin-top:22px}
+
+/* ============================================================
+   DEMOS — micro-animaciones de cada servicio (sin assets externos)
+   ============================================================ */
+.demo{
+  border:1px solid var(--linea);background:var(--papel);
+  height:132px;overflow:hidden;position:relative;user-select:none;pointer-events:none;
+}
+.demo *{position:absolute;font-family:'IBM Plex Mono',monospace}
+/* --- demo web: página que se pinta sola --- */
+.d-web .bar{top:0;left:0;right:0;height:22px;background:var(--carta);border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:4px;padding-left:9px;position:absolute}
+.d-web .bar i{position:static;width:6px;height:6px;border-radius:50%;background:var(--linea-fuerte)}
+.d-web .blq{background:var(--verde-tinte-2);animation:dwin 5.2s ease infinite}
+.d-web .b1{top:36px;left:14px;width:46%;height:16px}
+.d-web .b2{top:60px;left:14px;width:64%;height:8px;background:var(--linea);animation-delay:.35s}
+.d-web .b3{top:74px;left:14px;width:52%;height:8px;background:var(--linea);animation-delay:.5s}
+.d-web .b4{top:96px;left:14px;width:88px;height:24px;background:var(--verde);animation-delay:.75s}
+.d-web .b4 s{position:static;color:#F4F7F2;font-size:9px;text-decoration:none;font-weight:600;display:grid;place-items:center;width:100%;height:100%}
+.d-web .img{top:36px;right:14px;width:26%;height:84px;background:var(--verde-tinte);border:1px dashed var(--linea-fuerte);animation:dwin 5.2s ease infinite;animation-delay:.6s}
+@keyframes dwin{0%{opacity:0;transform:translateY(8px)}12%,82%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(8px)}}
+/* --- demo tienda: venta nocturna --- */
+.d-tienda .hora{top:10px;right:12px;font-size:10px;color:var(--tinta-3)}
+.d-tienda .prod{top:34px;left:14px;width:74px;height:62px;border:1px solid var(--linea-fuerte);background:var(--carta)}
+.d-tienda .prod b{position:static;display:block;margin:8px;width:56px;height:26px;background:var(--verde-tinte-2)}
+.d-tienda .prod s{position:static;display:block;margin:0 8px;font-size:9px;color:var(--tinta-2);text-decoration:none}
+.d-tienda .add{top:104px;left:14px;width:74px;height:18px;background:var(--verde);color:#F4F7F2;font-size:8.5px;font-weight:600;display:grid;place-items:center;animation:dtap 5.2s ease infinite}
+@keyframes dtap{0%,20%{transform:scale(1)}24%{transform:scale(.93)}28%,100%{transform:scale(1)}}
+.d-tienda .tick{left:108px;top:44px;font-size:10.5px;color:var(--tinta-2);opacity:0;animation:dstep 5.2s ease infinite}
+.d-tienda .t1{animation-delay:1.5s}
+.d-tienda .t2{top:64px;animation-delay:2.3s}
+.d-tienda .t3{top:84px;color:var(--verde);font-weight:600;animation-delay:3.1s}
+@keyframes dstep{0%,28%{opacity:0;transform:translateX(-5px)}36%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+/* --- demo sistema: panel con métricas --- */
+.d-app .kpi{top:14px;left:14px;font-size:9.5px;color:var(--tinta-3);letter-spacing:.08em}
+.d-app .num{top:26px;left:14px;font-size:21px;font-weight:600;color:var(--tinta);font-family:'Archivo';font-variation-settings:'wdth' 112}
+.d-app .colg{bottom:14px;width:26px;background:var(--verde-tinte-2);border-top:2px solid var(--verde);transform-origin:bottom;animation:dbar 5.2s ease infinite}
+.d-app .c1{left:14px;height:34px;animation-delay:.1s}
+.d-app .c2{left:48px;height:52px;animation-delay:.25s}
+.d-app .c3{left:82px;height:44px;animation-delay:.4s}
+.d-app .c4{left:116px;height:68px;animation-delay:.55s}
+.d-app .c5{left:150px;height:78px;animation-delay:.7s}
+@keyframes dbar{0%{transform:scaleY(0)}18%,84%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
+.d-app .fila{right:14px;width:34%;height:9px;background:var(--linea);animation:dwin 5.2s ease infinite}
+.d-app .f1{top:36px;animation-delay:.5s}.d-app .f2{top:52px;animation-delay:.65s}
+.d-app .f3{top:68px;animation-delay:.8s}.d-app .f4{top:84px;animation-delay:.95s}
+/* --- demo automatización: chat que contesta solo --- */
+.d-auto .msj{max-width:66%;padding:7px 10px;font-size:10px;line-height:1.45;opacity:0;font-family:'Instrument Sans'}
+.d-auto .in{top:16px;left:12px;background:var(--carta);border:1px solid var(--linea-fuerte);color:var(--tinta);animation:dstep 5.6s ease infinite;animation-delay:.3s}
+.d-auto .outm{top:58px;right:12px;background:var(--verde);color:#F4F7F2;animation:dstep 5.6s ease infinite;animation-delay:1.6s}
+.d-auto .meta{bottom:12px;right:12px;font-size:9px;color:var(--tinta-3);opacity:0;animation:dstep 5.6s ease infinite;animation-delay:2.4s}
+.d-auto .meta i{font-style:normal;color:var(--verde)}
+
+/* ============================================================
+   MULTI-MARCA
+   ============================================================ */
+.multi{background:var(--papel-2);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.multi .wrap{display:grid;grid-template-columns:1fr;gap:52px;align-items:center}
+@media(min-width:920px){.multi .wrap{grid-template-columns:1fr 1fr}}
+.multi ul{list-style:none;margin-top:30px;display:grid;gap:0}
+.multi li{
+  padding:18px 0 18px 26px;border-top:1px solid var(--linea);position:relative;
+  color:var(--tinta-2);font-size:15.5px;
+}
+.multi li:last-child{border-bottom:1px solid var(--linea)}
+.multi li::before{
+  content:'';position:absolute;left:2px;top:26px;width:8px;height:8px;border-radius:50%;
+  border:2px solid var(--verde);background:var(--papel-2);
+}
+.multi li b{color:var(--tinta);font-weight:600}
+.mapa-mini{border:1px solid var(--linea);background:var(--carta);padding:10px;box-shadow:var(--sombra)}
+.mapa-mini svg{display:block;width:100%;height:auto}
+.mapa-mini .cap{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--tinta-3);
+  letter-spacing:.1em;text-transform:uppercase;padding:10px 8px 4px;display:flex;justify-content:space-between;
+}
+
+/* ============================================================
+   PROCESO
+   ============================================================ */
+.pasos{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);margin-top:56px;grid-template-columns:1fr}
+@media(min-width:820px){.pasos{grid-template-columns:1fr 1fr 1fr}}
+.paso{background:var(--carta);padding:34px 30px 36px}
+.paso .pn{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--verde);
+  letter-spacing:.14em;display:flex;align-items:center;gap:12px;margin-bottom:20px;
+}
+.paso .pn::after{content:'';height:1px;background:var(--linea);flex:1}
+.paso h3{font-size:21px;margin-bottom:12px}
+.paso p{color:var(--tinta-2);font-size:15px}
+.paso .tag{
+  display:inline-block;margin-top:20px;font-family:'IBM Plex Mono',monospace;
+  font-size:10.5px;font-weight:600;letter-spacing:.06em;color:var(--verde);
+  border:1px solid var(--verde);padding:5px 12px;
+}
+
+/* ============================================================
+   REGLAS
+   ============================================================ */
+.reglas{display:grid;gap:14px;margin-top:56px;grid-template-columns:1fr}
+@media(min-width:760px){.reglas{grid-template-columns:1fr 1fr}}
+.regla{
+  display:flex;gap:18px;align-items:flex-start;background:var(--carta);
+  border:1px solid var(--linea);padding:26px 24px;
+}
+.regla .ic{
+  font-family:'IBM Plex Mono',monospace;width:40px;height:40px;
+  border:1px solid var(--verde);color:var(--verde);
+  display:grid;place-items:center;font-size:15px;font-weight:600;flex:none;
+}
+.regla b{display:block;font-size:16px;margin-bottom:4px}
+.regla span{font-size:14.5px;color:var(--tinta-2)}
+
+/* ============================================================
+   CTA FINAL
+   ============================================================ */
+.final{border-top:1px solid var(--linea);text-align:center;position:relative;overflow:hidden}
+.final .wrap{padding:130px 24px}
+.final h2{font-size:clamp(34px,4.6vw,58px);max-width:760px;margin:0 auto}
+.final h2 .verde{color:var(--verde)}
+.final p{color:var(--tinta-2);margin:22px auto 0;max-width:460px;font-size:17px}
+.final .btn-main{margin-top:40px}
+.final .micro{margin-top:20px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--tinta-3);letter-spacing:.04em}
+
+footer{border-top:1px solid var(--linea);padding:38px 24px;text-align:center;color:var(--tinta-3);font-size:13px}
+footer .logo-box{margin:0 auto 14px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-in">
+    <div class="logo-box">LOGO</div>
+    <div class="logo-name">[Nombre de la agencia]</div>
+    <div class="spacer"></div>
+    <a class="nav-link" href="#que">Qué construimos</a>
+    <a class="nav-link" href="#proceso">Cómo se trabaja</a>
+    <a class="nav-link" href="#reglas">Reglas claras</a>
+    <a class="nav-cta" href="cotizador.html">Armar mi propuesta</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="kicker">Estudio de soluciones digitales</div>
+      <h1 style="margin-top:22px">Dirigís tu negocio hace años. Decidir esto te va a llevar <span class="verde">cinco minutos.</span></h1>
+      <p class="lede">Webs, tiendas, sistemas y automatizaciones con <b>precios de referencia publicados</b>. Elegís qué construir para cada una de tus marcas y el total aparece al instante — sin formularios ni llamada de venta previa.</p>
+      <div class="hero-ctas">
+        <a class="btn-main" href="cotizador.html">Armar mi propuesta <span class="arr">→</span></a>
+        <div class="btn-sub"><b>Precios a la vista</b>Por marca · Total al instante</div>
+      </div>
+    </div>
+    <div class="hero-vis"><canvas id="nodos" aria-hidden="true"></canvas></div>
+  </div>
+  <div class="hechos">
+    <div class="hechos-in">
+      <div class="hecho"><i>01</i>50% al inicio, 50% contra entrega</div>
+      <div class="hecho"><i>02</i>Dominio, código y accesos a tu nombre</div>
+      <div class="hecho"><i>03</i>Soporte mensual sin permanencia</div>
+      <div class="hecho"><i>04</i>Alcance por escrito antes de arrancar</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ QUÉ CONSTRUIMOS ============ -->
+<section id="que">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Qué construimos</div>
+      <h2 class="sec-t">Cada pieza entra porque resuelve algo concreto.</h2>
+      <p class="sec-d">Nada de tecnología por la tecnología misma. Un proyecto se justifica si ahorra horas, ordena la operación o abre un canal de venta. Abajo, cada servicio con su animación de cómo se ve funcionando.</p>
+    </div>
+
+    <div class="cat-grid">
+      <div class="ccard rv">
+        <div class="ref"><span>Sitios web</span><span class="desde">desde US$ 450</span></div>
+        <h3>Una web que responde antes que vos</h3>
+        <p>Tu negocio explicado con claridad, rápido y desde cualquier celular. Con cotizador o reservas integradas si tu rubro lo pide.</p>
+        <div class="demo d-web" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="blq b1"></div><div class="blq b2"></div><div class="blq b3"></div>
+          <div class="blq b4"><s>CONSULTAR</s></div><div class="img"></div>
+        </div>
+        <div class="out">El cliente llega con la mitad de la decisión tomada.</div>
+      </div>
+
+      <div class="ccard rv">
+        <div class="ref"><span>Tiendas online</span><span class="desde">desde US$ 900</span></div>
+        <h3>Una tienda que cobra sola</h3>
+        <p>Catálogo, stock, medios de pago y envíos en un mismo lugar, conectado con lo que ya usás para administrar.</p>
+        <div class="demo d-tienda" aria-hidden="true">
+          <span class="hora">03:12 AM</span>
+          <div class="prod"><b></b><s>$ 48.900</s></div>
+          <div class="add">COMPRAR</div>
+          <span class="tick t1">→ Pedido recibido</span>
+          <span class="tick t2">→ Stock actualizado</span>
+          <span class="tick t3">✓ Pago acreditado</span>
+        </div>
+        <div class="out">Vendés a las 3 de la mañana sin que suene tu teléfono.</div>
+      </div>
+
+      <div class="ccard rv">
+        <div class="ref"><span>Apps y sistemas</span><span class="desde">desde US$ 2.400</span></div>
+        <h3>Software a la medida de tu operación</h3>
+        <p>Paneles de gestión, apps para tus clientes o tu equipo, hechos para cómo trabaja tu negocio — no al revés.</p>
+        <div class="demo d-app" aria-hidden="true">
+          <span class="kpi">VENTAS DEL MES</span>
+          <span class="num">$ 4.2M</span>
+          <div class="colg c1"></div><div class="colg c2"></div><div class="colg c3"></div>
+          <div class="colg c4"></div><div class="colg c5"></div>
+          <div class="fila f1"></div><div class="fila f2"></div><div class="fila f3"></div><div class="fila f4"></div>
+        </div>
+        <div class="out">Dejás de administrar la empresa en diez planillas distintas.</div>
+      </div>
+
+      <div class="ccard rv">
+        <div class="ref"><span>Automatizaciones</span><span class="desde">desde US$ 180</span></div>
+        <h3>Procesos que corren sin vos</h3>
+        <p>Respuestas de WhatsApp, presupuestos, recordatorios, carga de datos: lo repetitivo se resuelve solo, con tu criterio adentro.</p>
+        <div class="demo d-auto" aria-hidden="true">
+          <div class="msj in">Hola, ¿tienen stock del modelo grande? ¿Cuánto sale?</div>
+          <div class="msj outm">¡Hola! Sí, tenemos stock. Sale $ 48.900 y llega en 48 hs. ¿Te reservo uno?</div>
+          <span class="meta">Respondido en 4 segundos · 22:41 <i>✓✓</i></span>
+        </div>
+        <div class="out">Recuperás horas por semana de trabajo administrativo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MULTI-MARCA ============ -->
+<section class="multi" id="marcas">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kicker">Para dueños de más de un negocio</div>
+      <h2 class="sec-t">Todas tus marcas, un solo sistema.</h2>
+      <ul>
+        <li><b>Cotizás por marca.</b> El restaurante necesita reservas; la distribuidora, un panel de pedidos. Cada una arma lo suyo y el total se ve junto.</li>
+        <li><b>Un solo interlocutor.</b> Dominios, cuentas y accesos de todas tus marcas, administrados en un mismo lugar y a tu nombre.</li>
+        <li><b>Lo que se construye se comparte.</b> La automatización que funciona en un negocio se replica en el siguiente a fracción del costo.</li>
+      </ul>
+    </div>
+    <div class="mapa-mini rv" aria-hidden="true">
+      <svg viewBox="0 0 520 300" role="img" aria-label="Mapa de un sistema con dos marcas y sus servicios conectados">
+        <g stroke="var(--linea-fuerte)" stroke-width="1.2" fill="none">
+          <path d="M150 96 L64 52"/><path d="M150 96 L58 130"/><path d="M150 96 L84 208"/>
+          <path d="M370 200 L452 132"/><path d="M370 200 L462 226"/><path d="M370 200 L400 66"/>
+          <path d="M150 96 C 230 120, 290 160, 370 200" stroke="var(--verde)" stroke-dasharray="4 5" stroke-width="1.4"/>
+        </g>
+        <g font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing=".08em">
+          <g><circle cx="150" cy="96" r="26" fill="var(--verde)"/><text x="150" y="100" text-anchor="middle" fill="#F4F7F2" font-weight="600">M·1</text><text x="150" y="140" text-anchor="middle" fill="var(--tinta-2)">RESTAURANTE</text></g>
+          <g><circle cx="370" cy="200" r="26" fill="var(--verde)"/><text x="370" y="204" text-anchor="middle" fill="#F4F7F2" font-weight="600">M·2</text><text x="370" y="244" text-anchor="middle" fill="var(--tinta-2)">DISTRIBUIDORA</text></g>
+          <g fill="var(--tinta-2)">
+            <g><circle cx="64" cy="52" r="14" fill="var(--carta)" stroke="var(--linea-fuerte)"/><text x="64" y="56" text-anchor="middle">W</text><text x="64" y="30" text-anchor="middle" font-size="8.5">WEB</text></g>
+            <g><circle cx="58" cy="130" r="14" fill="var(--carta)" stroke="var(--linea-fuerte)"/><text x="58" y="134" text-anchor="middle">R</text><text x="58" y="160" text-anchor="middle" font-size="8.5">RESERVAS</text></g>
+            <g><circle cx="84" cy="208" r="14" fill="var(--carta)" stroke="var(--linea-fuerte)"/><text x="84" y="212" text-anchor="middle">A</text><text x="84" y="238" text-anchor="middle" font-size="8.5">WHATSAPP</text></g>
+            <g><circle cx="452" cy="132" r="14" fill="var(--carta)" stroke="var(--linea-fuerte)"/><text x="452" y="136" text-anchor="middle">P</text><text x="452" y="110" text-anchor="middle" font-size="8.5">PANEL</text></g>
+            <g><circle cx="462" cy="226" r="14" fill="var(--carta)" stroke="var(--linea-fuerte)"/><text x="462" y="230" text-anchor="middle">T</text><text x="462" y="256" text-anchor="middle" font-size="8.5">TIENDA</text></g>
+            <g><circle cx="400" cy="66" r="14" fill="var(--carta)" stroke="var(--linea-fuerte)"/><text x="400" y="70" text-anchor="middle">F</text><text x="400" y="44" text-anchor="middle" font-size="8.5">FACTURACIÓN</text></g>
+          </g>
+        </g>
+      </svg>
+      <div class="cap"><span>SISTEMA · 2 MARCAS · 6 PIEZAS</span><span>DATOS COMPARTIDOS ---</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section id="proceso">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Cómo se trabaja</div>
+      <h2 class="sec-t">Del presupuesto a la entrega, sin sorpresas.</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso rv">
+        <div class="pn">PASO 1</div>
+        <h3>Cotizás online</h3>
+        <p>Armás tu propuesta en el cotizador: elegís servicios por marca, ves los precios de referencia y el total al instante. Sin reuniones a ciegas ni "te paso presupuesto la semana que viene".</p>
+        <span class="tag">HOY MISMO, EN 5 MINUTOS</span>
+      </div>
+      <div class="paso rv">
+        <div class="pn">PASO 2</div>
+        <h3>Cerramos el alcance</h3>
+        <p>Una reunión de trabajo para el detalle fino: qué entra, qué no, fechas y responsables. Se firma y se abona el 50% para arrancar.</p>
+        <span class="tag">ALCANCE POR ESCRITO</span>
+      </div>
+      <div class="paso rv">
+        <div class="pn">PASO 3</div>
+        <h3>Entregamos y sostenemos</h3>
+        <p>Recibís tu solución funcionando, con el 50% restante contra entrega. Si querés, un plan de soporte la mantiene segura y evolucionando cada mes.</p>
+        <span class="tag">SOPORTE OPCIONAL, SIN PERMANENCIA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGLAS CLARAS ============ -->
+<section id="reglas" style="background:var(--papel-2);border-top:1px solid var(--linea)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Reglas claras</div>
+      <h2 class="sec-t">Lo que casi nadie te dice antes de firmar.</h2>
+    </div>
+    <div class="reglas">
+      <div class="regla rv"><div class="ic">$</div><div><b>Precios a la vista</b><span>Los valores de referencia están publicados en el cotizador. Lo "a medida" se cierra por alcance, no por misterio.</span></div></div>
+      <div class="regla rv"><div class="ic">½</div><div><b>50% al inicio, 50% contra entrega</b><span>No pagás todo por adelantado. El resto, cuando lo tuyo está andando.</span></div></div>
+      <div class="regla rv"><div class="ic">⚿</div><div><b>Todo queda a tu nombre</b><span>Dominio, cuentas, accesos y código: son de tu negocio. Si un día te vas, te vas con todo.</span></div></div>
+      <div class="regla rv"><div class="ic">↺</div><div><b>Soporte sin permanencia</b><span>Los planes mensuales se ajustan o cancelan con 30 días de aviso. Se quedan porque sirven, no por contrato.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Ya sabés lo que le falta a tu negocio. <span class="verde">Ponele número ahora.</span></h2>
+      <p>Marcas, servicios, soporte opcional y el total en pesos o dólares — todo en una pantalla, al instante.</p>
+      <a class="btn-main" href="cotizador.html">Armar mi propuesta <span class="arr">→</span></a>
+      <div class="micro">SIN COMPROMISO · LA PROPUESTA SE REPASA JUNTOS ANTES DE FIRMAR</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo-box">LOGO</div>
+  [Nombre de la agencia] · Soluciones digitales · Buenos Aires, Argentina
+</footer>
+
+<script>
+/* ================= HERO: sistema de nodos que se ensambla ================= */
+(function(){
+  const cv = document.getElementById('nodos');
+  if(!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let W=0, H=0, dpr=1;
+  function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  let COL = {};
+  function leerColores(){
+    COL = { linea:css('--linea-fuerte'), tinta:css('--tinta-2'), tinta3:css('--tinta-3'),
+            verde:css('--verde'), carta:css('--carta'), papel:css('--papel') };
+  }
+  leerColores();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', leerColores);
+
+  function resize(){
+    dpr = Math.min(devicePixelRatio||1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W*dpr; cv.height = H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    plan();
+  }
+
+  /* hub central + satélites con etiquetas de servicios reales */
+  const ETIQ = ['WEB','TIENDA','TURNOS','WHATSAPP','PANEL','PAGOS','STOCK','AVISOS'];
+  let hub, sats=[];
+  function plan(){
+    hub = {x:W*0.52, y:H*0.5, r:Math.min(W,H)*0.085};
+    sats = ETIQ.map((t,i)=>{
+      const a = (i/ETIQ.length)*Math.PI*2 - Math.PI/2 + 0.28;
+      const rad = Math.min(W,H)*0.40 * (0.86 + (i%3)*0.10);
+      return { t, a, rad, r:Math.min(W,H)*0.028,
+               x:hub.x+Math.cos(a)*rad, y:hub.y+Math.sin(a)*rad,
+               delay:0.25+i*0.16 };
+    });
+  }
+
+  const easeOut = t => t<0?0 : t>1?1 : 1-Math.pow(1-t,3);
+  const t0 = performance.now();
+  let raf, running=true;
+
+  function dibujar(now){
+    const el = (now-t0)/1000;
+    ctx.clearRect(0,0,W,H);
+    const mono = "10px 'IBM Plex Mono', monospace";
+
+    sats.forEach((s,i)=>{
+      const k = reduce?1:easeOut((el-s.delay)/0.9);
+      if(k<=0) return;
+      const fl = reduce?0:Math.sin(el*0.9+i*1.7)*3;
+      const sx = hub.x+(s.x-hub.x)*k, sy = hub.y+(s.y-hub.y)*k+fl*k;
+
+      /* conector */
+      ctx.strokeStyle = COL.linea; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(hub.x,hub.y); ctx.lineTo(sx,sy); ctx.stroke();
+
+      /* pulso viajando por el conector */
+      if(!reduce && k>=1){
+        const p = ((el*0.35 + i*0.13) % 1);
+        ctx.fillStyle = COL.verde;
+        ctx.beginPath();
+        ctx.arc(hub.x+(sx-hub.x)*p, hub.y+(sy-hub.y)*p, 2.1, 0, Math.PI*2);
+        ctx.fill();
+      }
+
+      /* nodo */
+      ctx.fillStyle = COL.carta; ctx.strokeStyle = COL.linea; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(sx,sy,s.r*k,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = COL.verde;
+      ctx.beginPath(); ctx.arc(sx,sy,Math.max(s.r*k-6,2),0,Math.PI*2); ctx.fill();
+
+      /* etiqueta */
+      if(k>0.85){
+        ctx.font = mono; ctx.fillStyle = COL.tinta;
+        ctx.globalAlpha = (k-0.85)/0.15;
+        ctx.textAlign = 'center';
+        ctx.fillText(s.t, sx, sy + s.r + 16);
+        ctx.globalAlpha = 1;
+      }
+    });
+
+    /* hub */
+    const hk = reduce?1:easeOut(el/0.7);
+    ctx.fillStyle = COL.verde;
+    ctx.beginPath(); ctx.arc(hub.x,hub.y,hub.r*hk,0,Math.PI*2); ctx.fill();
+    if(hk>0.8){
+      ctx.font = "600 11px 'IBM Plex Mono', monospace";
+      ctx.fillStyle = COL.papel; ctx.textAlign='center';
+      ctx.fillText('TU', hub.x, hub.y-4);
+      ctx.fillText('NEGOCIO', hub.x, hub.y+9);
+    }
+    /* anillo */
+    if(!reduce){
+      const ring = (el*0.5)%1;
+      ctx.strokeStyle = COL.verde; ctx.globalAlpha = (1-ring)*0.35; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(hub.x,hub.y,hub.r+ring*26,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    if(running && !reduce) raf = requestAnimationFrame(dibujar);
+  }
+
+  resize();
+  addEventListener('resize', ()=>{ resize(); if(reduce) dibujar(performance.now()); });
+  if(reduce){ dibujar(performance.now()); }
+  else{
+    raf = requestAnimationFrame(dibujar);
+    document.addEventListener('visibilitychange', ()=>{
+      running = !document.hidden;
+      if(running) raf = requestAnimationFrame(dibujar);
+    });
+    new IntersectionObserver(([e])=>{
+      const vis = e.isIntersecting;
+      if(vis && !running){ running = true; raf = requestAnimationFrame(dibujar); }
+      if(!vis){ running = false; }
+    }).observe(cv);
+  }
+})();
+
+/* ================= Reveal on scroll ================= */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:0.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ================= Nav sólida ================= */
+const nav = document.getElementById('nav');
+addEventListener('scroll', ()=> nav.classList.toggle('solid', scrollY>30), {passive:true});
+nav.classList.toggle('solid', scrollY>30);
+</script>
+</body>
+</html>

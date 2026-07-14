@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Armá tu propuesta — [Nombre de la agencia]</title>
+<meta name="description" content="Elegí servicios por marca, ajustá opciones y mirá el total al instante. Precios de referencia publicados, sin formularios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --papel:#F2F3EE;
+  --papel-2:#EBEDE5;
+  --carta:#FAFBF7;
+  --tinta:#141B16;
+  --tinta-2:#535E55;
+  --tinta-3:#8B948C;
+  --linea:#D9DCD1;
+  --linea-fuerte:#B9BFB1;
+  --verde:#146B45;
+  --verde-hi:#0E5434;
+  --verde-tinte:rgba(20,107,69,.08);
+  --verde-tinte-2:rgba(20,107,69,.14);
+  --sombra:0 1px 2px rgba(20,27,22,.05), 0 12px 32px -18px rgba(20,27,22,.22);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --papel:#101511;
+    --papel-2:#0B0F0C;
+    --carta:#161C17;
+    --tinta:#E8ECE4;
+    --tinta-2:#A9B2A8;
+    --tinta-3:#6E7870;
+    --linea:#242B24;
+    --linea-fuerte:#39433A;
+    --verde:#4CAF7D;
+    --verde-hi:#63C593;
+    --verde-tinte:rgba(76,175,125,.10);
+    --verde-tinte-2:rgba(76,175,125,.17);
+    --sombra:0 1px 2px rgba(0,0,0,.3), 0 12px 32px -18px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  background:var(--papel);color:var(--tinta);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-bottom:110px;
+}
+::selection{background:var(--verde);color:var(--papel)}
+a{color:inherit}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;font-size:inherit}
+input{font-family:inherit;color:inherit;font-size:inherit}
+h1,h2,h3{
+  font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 112;
+  font-weight:780;letter-spacing:-.015em;line-height:1.05;text-wrap:balance;
+}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+
+/* ============================================================
+   CABECERA + PROGRESO
+   ============================================================ */
+header{
+  position:sticky;top:0;z-index:60;
+  background:color-mix(in srgb, var(--papel) 92%, transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--linea);
+}
+.head-in{max-width:1060px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.logo-box{
+  width:34px;height:34px;border:1.5px dashed var(--tinta-3);
+  display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;
+  font-size:8px;font-weight:600;color:var(--tinta-3);flex:none;
+}
+.volver{font-size:13px;color:var(--tinta-2);text-decoration:none;white-space:nowrap}
+.volver:hover{color:var(--tinta)}
+.prog{flex:1;display:flex;align-items:center;justify-content:center;gap:0;min-width:0}
+.prog-p{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.1em;
+  color:var(--tinta-3);display:flex;align-items:center;gap:8px;padding:6px 2px;white-space:nowrap;
+}
+.prog-p .pt{display:none}
+@media(min-width:640px){.prog-p .pt{display:inline}}
+.prog-p .pn{
+  width:22px;height:22px;border-radius:50%;border:1.5px solid var(--linea-fuerte);
+  display:grid;place-items:center;font-size:10px;flex:none;background:var(--carta);
+  transition:all .2s;
+}
+.prog-p.act{color:var(--verde)}
+.prog-p.act .pn{border-color:var(--verde);background:var(--verde);color:#F4F7F2}
+.prog-p.hecho{color:var(--tinta-2);cursor:pointer}
+.prog-p.hecho .pn{border-color:var(--verde);color:var(--verde)}
+.prog-l{width:clamp(16px,5vw,54px);height:1.5px;background:var(--linea-fuerte);margin:0 6px}
+.prog-l.hecho{background:var(--verde)}
+
+/* ============================================================
+   LIENZO GENERAL
+   ============================================================ */
+main{max-width:1060px;margin:0 auto;padding:44px 20px 20px}
+.kicker{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--verde);
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.kicker::before{content:'';width:7px;height:7px;border-radius:50%;border:1.5px solid var(--verde);flex:none}
+.p-t{font-size:clamp(27px,4vw,40px)}
+.p-d{color:var(--tinta-2);margin-top:12px;max-width:600px;font-size:16px}
+.p-d b{color:var(--tinta);font-weight:600}
+
+/* ============================================================
+   PASO 1 · MARCAS
+   ============================================================ */
+.marcas{display:grid;gap:18px;margin-top:36px}
+.marca-card{background:var(--carta);border:1px solid var(--linea);box-shadow:var(--sombra)}
+.marca-head{
+  display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--linea);
+}
+.marca-idx{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;color:#F4F7F2;
+  background:var(--verde);width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;flex:none;letter-spacing:.02em;
+}
+.marca-nombre{
+  flex:1;background:transparent;border:0;border-bottom:1.5px dashed var(--linea-fuerte);
+  font-family:'Archivo';font-variation-settings:'wdth' 112;font-weight:700;font-size:19px;
+  padding:4px 2px;min-width:0;
+}
+.marca-nombre::placeholder{color:var(--tinta-3);font-weight:500}
+.marca-nombre:focus{outline:none;border-bottom-color:var(--verde)}
+.quitar{color:var(--tinta-3);font-size:12.5px;padding:6px 8px;white-space:nowrap}
+.quitar:hover{color:var(--tinta)}
+.marca-body{padding:20px 22px 24px;display:grid;gap:22px}
+.campo-l{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-3);margin-bottom:10px;display:block;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--linea-fuerte);background:var(--carta);padding:8px 14px;
+  font-size:13.5px;font-weight:500;color:var(--tinta-2);transition:all .13s;
+}
+.chip:hover{border-color:var(--tinta-2);color:var(--tinta)}
+.chip[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#F4F7F2}
+.objetivos{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:700px){.objetivos{grid-template-columns:1fr 1fr}}
+.obj{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;
+  border:1px solid var(--linea-fuerte);background:var(--carta);padding:14px 16px;transition:all .13s;
+}
+.obj:hover{border-color:var(--tinta-2)}
+.obj[aria-pressed="true"]{border-color:var(--verde);background:var(--verde-tinte)}
+.obj .ck{
+  width:18px;height:18px;border:1.5px solid var(--linea-fuerte);flex:none;margin-top:2px;
+  display:grid;place-items:center;font-size:11px;color:#F4F7F2;transition:all .13s;
+}
+.obj[aria-pressed="true"] .ck{background:var(--verde);border-color:var(--verde)}
+.obj b{display:block;font-size:14.5px;font-weight:600}
+.obj span{font-size:12.5px;color:var(--tinta-2);display:block;margin-top:1px}
+.agregar{
+  border:1.5px dashed var(--linea-fuerte);padding:18px;width:100%;
+  font-weight:600;font-size:14.5px;color:var(--tinta-2);transition:all .15s;
+}
+.agregar:hover{border-color:var(--verde);color:var(--verde);background:var(--verde-tinte)}
+.nota-directo{
+  margin-top:22px;font-size:13.5px;color:var(--tinta-3);display:flex;gap:8px;align-items:baseline;
+}
+.nota-directo::before{content:'●';color:var(--verde);font-size:8px}
+
+/* ============================================================
+   PASO 2 · SERVICIOS
+   ============================================================ */
+.tabs{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}
+.tab{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.04em;
+  border:1px solid var(--linea-fuerte);padding:10px 16px;color:var(--tinta-2);
+  display:flex;gap:9px;align-items:center;transition:all .13s;
+}
+.tab[aria-selected="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
+.tab .cnt{
+  background:var(--verde);color:#F4F7F2;border-radius:50%;width:18px;height:18px;
+  display:grid;place-items:center;font-size:9.5px;
+}
+.tab[aria-selected="true"] .cnt{background:var(--verde)}
+.catalogo{display:grid;gap:16px;margin-top:22px}
+.serv{
+  background:var(--carta);border:1px solid var(--linea);transition:border-color .2s;
+}
+.serv.on{border-color:var(--verde);box-shadow:var(--sombra)}
+.serv-top{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:780px){.serv-top{grid-template-columns:236px 1fr}}
+.serv-demo{border-bottom:1px solid var(--linea);position:relative}
+@media(min-width:780px){.serv-demo{border-bottom:0;border-right:1px solid var(--linea)}}
+.serv-info{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px}
+.serv-h{display:flex;align-items:flex-start;gap:14px}
+.serv-h h3{font-size:20px;flex:1}
+.serv-desde{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--tinta-3);
+  letter-spacing:.06em;white-space:nowrap;padding-top:5px;
+}
+.serv-desde b{color:var(--verde);font-weight:600}
+.serv p{color:var(--tinta-2);font-size:14.5px;max-width:520px}
+.serv .out{font-size:13.5px;font-weight:500;display:flex;gap:9px;margin-top:2px}
+.serv .out::before{content:'●';color:var(--verde);font-size:8px;line-height:2.4}
+.sug{
+  font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.1em;
+  color:var(--verde);border:1px solid var(--verde);padding:3px 8px;
+  position:absolute;top:10px;left:10px;background:var(--carta);z-index:2;
+}
+/* interruptor */
+.sw{
+  width:52px;height:30px;border-radius:99px;border:1.5px solid var(--linea-fuerte);
+  background:var(--papel-2);position:relative;flex:none;transition:all .18s;margin-top:1px;
+}
+.sw::after{
+  content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:var(--tinta-3);transition:all .18s;
+}
+.sw[aria-checked="true"]{background:var(--verde);border-color:var(--verde)}
+.sw[aria-checked="true"]::after{left:25px;background:#F4F7F2}
+/* opciones desplegadas */
+.serv-ops{border-top:1px dashed var(--linea-fuerte);padding:20px 22px 24px;display:grid;gap:20px}
+.ops-l{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-3);margin-bottom:10px;display:block;
+}
+.tiers{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:700px){.tiers{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+.tier{
+  border:1px solid var(--linea-fuerte);padding:14px 16px;text-align:left;transition:all .13s;
+  display:flex;flex-direction:column;gap:3px;background:var(--carta);
+}
+.tier:hover{border-color:var(--tinta-2)}
+.tier[aria-pressed="true"]{border-color:var(--verde);background:var(--verde-tinte);box-shadow:inset 0 0 0 1px var(--verde)}
+.tier b{font-size:14.5px;font-weight:600}
+.tier .tp{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--verde);font-weight:600}
+.tier span{font-size:12.5px;color:var(--tinta-2)}
+.checks{display:grid;gap:8px}
+.check{
+  display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--linea);
+  background:var(--carta);padding:11px 14px;transition:all .13s;
+}
+.check:hover{border-color:var(--tinta-2)}
+.check[aria-pressed="true"]{border-color:var(--verde);background:var(--verde-tinte)}
+.check .ck{
+  width:17px;height:17px;border:1.5px solid var(--linea-fuerte);flex:none;
+  display:grid;place-items:center;font-size:10.5px;color:#F4F7F2;transition:all .13s;
+}
+.check[aria-pressed="true"] .ck{background:var(--verde);border-color:var(--verde)}
+.check b{flex:1;font-size:14px;font-weight:500}
+.check .cp{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--tinta-2)}
+.check[aria-pressed="true"] .cp{color:var(--verde);font-weight:600}
+/* slider */
+.rango{display:grid;gap:8px}
+.rango input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:99px;
+  background:var(--linea-fuerte);outline-offset:6px;cursor:pointer;
+}
+.rango input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--verde);border:3px solid var(--carta);box-shadow:0 0 0 1.5px var(--verde);
+}
+.rango input[type=range]::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;background:var(--verde);
+  border:3px solid var(--carta);box-shadow:0 0 0 1.5px var(--verde);
+}
+.rango-cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rango-cap b{font-size:14.5px;font-weight:600}
+.rango-cap .rp{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--verde);font-weight:600;white-space:nowrap}
+.rango-desc{font-size:12.5px;color:var(--tinta-2)}
+/* soporte */
+.soporte-card{background:var(--carta);border:1px solid var(--linea);padding:24px 22px;margin-top:16px}
+.soporte-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.soporte-head h3{font-size:19px}
+
+/* ============================================================
+   PASO 3 · PROPUESTA
+   ============================================================ */
+.prop-grid{display:grid;gap:22px;margin-top:34px}
+.mapa{background:var(--carta);border:1px solid var(--linea);box-shadow:var(--sombra);padding:10px}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa .cap{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--tinta-3);
+  letter-spacing:.1em;text-transform:uppercase;padding:10px 10px 4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.traza{stroke-dasharray:300;stroke-dashoffset:300;animation:trazar .7s ease forwards}
+@keyframes trazar{to{stroke-dashoffset:0}}
+.nodo-in{opacity:0;animation:aparecer .45s ease forwards}
+@keyframes aparecer{to{opacity:1}}
+/* desglose */
+.ledger{background:var(--carta);border:1px solid var(--linea)}
+.ledger-m{padding:20px 24px 6px;border-top:1px solid var(--linea)}
+.ledger-m:first-child{border-top:0}
+.ledger-m h3{font-size:18px;display:flex;align-items:center;gap:10px}
+.ledger-m h3 i{
+  font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#F4F7F2;
+  background:var(--verde);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none;
+}
+.ledger table{width:100%;border-collapse:collapse;margin:12px 0 18px}
+.ledger td{
+  padding:9px 0;border-top:1px dashed var(--linea);font-size:14.5px;vertical-align:top;
+}
+.ledger td.det{color:var(--tinta-2);font-size:13px}
+.ledger td.num{
+  font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;
+  text-align:right;white-space:nowrap;font-size:13.5px;
+}
+.ledger td.num.mes{color:var(--tinta-2)}
+.ledger .sub td{border-top:1px solid var(--linea-fuerte);font-weight:600;padding-top:12px}
+.ledger .sub td.num{color:var(--verde)}
+/* totales */
+.totales{background:var(--tinta);color:var(--papel);padding:28px 26px;box-shadow:var(--sombra)}
+.tot-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.tot-head .kicker{margin:0;color:var(--verde-hi)}
+@media (prefers-color-scheme: dark){.totales{background:var(--carta);color:var(--tinta);border:1px solid var(--linea-fuerte)}}
+.moneda{display:flex;border:1px solid var(--tinta-3)}
+.moneda button{
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.06em;
+  padding:8px 16px;color:var(--tinta-3);transition:all .13s;
+}
+.moneda button[aria-pressed="true"]{background:var(--verde);color:#F4F7F2}
+.tot-cifras{display:grid;gap:2px;margin-top:22px;grid-template-columns:1fr}
+@media(min-width:700px){.tot-cifras{grid-template-columns:1fr 1fr 1fr}}
+.cifra{padding:14px 0;border-top:1px solid color-mix(in srgb, currentColor 22%, transparent)}
+@media(min-width:700px){.cifra{padding:4px 22px 4px 0;border-top:0;border-left:1px solid color-mix(in srgb, currentColor 22%, transparent);padding-left:22px}
+.cifra:first-child{border-left:0;padding-left:0}}
+.cifra .cl{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.cifra .cv{
+  font-family:'Archivo';font-variation-settings:'wdth' 112;font-weight:780;
+  font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em;margin-top:4px;font-variant-numeric:tabular-nums;
+}
+.cifra .cs{font-size:12.5px;opacity:.65;margin-top:2px}
+.tot-nota{margin-top:20px;font-size:13px;opacity:.75;max-width:560px}
+.prop-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.btn-main{
+  background:var(--verde);color:#F4F7F2;border:0;padding:17px 28px;
+  font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:11px;
+  transition:background .15s;box-shadow:var(--sombra);
+}
+.btn-main:hover{background:var(--verde-hi)}
+.btn-main .arr{font-family:'IBM Plex Mono'}
+.btn-sec{
+  border:1px solid var(--linea-fuerte);padding:16px 24px;font-weight:600;font-size:14.5px;
+  color:var(--tinta);transition:all .15s;background:var(--carta);
+}
+.btn-sec:hover{border-color:var(--tinta)}
+.reiniciar{font-size:13px;color:var(--tinta-3);text-decoration:underline;margin-left:auto}
+.reiniciar:hover{color:var(--tinta)}
+.vacio{
+  border:1.5px dashed var(--linea-fuerte);padding:60px 30px;text-align:center;color:var(--tinta-2);
+  margin-top:34px;
+}
+.vacio b{display:block;font-size:18px;color:var(--tinta);margin-bottom:8px}
+
+/* ============================================================
+   BARRA INFERIOR (total en vivo)
+   ============================================================ */
+.barra{
+  position:fixed;bottom:0;left:0;right:0;z-index:70;
+  background:color-mix(in srgb, var(--papel) 90%, transparent);backdrop-filter:blur(14px);
+  border-top:1px solid var(--linea);
+}
+.barra-in{
+  max-width:1060px;margin:0 auto;padding:14px 20px;
+  display:flex;align-items:center;gap:16px;
+}
+.barra-tot{flex:1;min-width:0;display:flex;gap:8px 26px;flex-wrap:wrap;align-items:baseline}
+.bt{display:flex;flex-direction:column;gap:1px}
+.bt .l{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:var(--tinta-3);text-transform:uppercase}
+.bt .v{
+  font-family:'Archivo';font-variation-settings:'wdth' 112;font-weight:780;font-size:20px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.2;
+}
+.bt .v s{text-decoration:none;font-size:12px;color:var(--tinta-2);font-weight:500;font-family:'Instrument Sans'}
+.barra .btn-main{padding:14px 22px;font-size:15px;white-space:nowrap}
+.barra .atras{color:var(--tinta-2);font-size:13.5px;padding:10px 4px;white-space:nowrap}
+.barra .atras:hover{color:var(--tinta)}
+@media(max-width:560px){
+  .barra .atras{display:none}
+  .bt .v{font-size:17px}
+}
+
+/* ============================================================
+   DEMOS — micro-animaciones por servicio
+   ============================================================ */
+.demo{
+  background:var(--papel);height:100%;min-height:132px;overflow:hidden;position:relative;
+  user-select:none;pointer-events:none;
+}
+.demo *{position:absolute;font-family:'IBM Plex Mono',monospace}
+/* web */
+.d-web .bar{top:0;left:0;right:0;height:20px;background:var(--carta);border-bottom:1px solid var(--linea);display:flex;align-items:center;gap:4px;padding-left:9px}
+.d-web .bar i{position:static;width:6px;height:6px;border-radius:50%;background:var(--linea-fuerte)}
+.d-web .blq{background:var(--verde-tinte-2);animation:dwin 5.2s ease infinite}
+.d-web .b1{top:34px;left:14px;width:44%;height:15px}
+.d-web .b2{top:57px;left:14px;width:60%;height:7px;background:var(--linea);animation-delay:.35s}
+.d-web .b3{top:70px;left:14px;width:50%;height:7px;background:var(--linea);animation-delay:.5s}
+.d-web .b4{top:92px;left:14px;width:84px;height:23px;background:var(--verde);animation-delay:.75s}
+.d-web .b4 s{position:static;color:#F4F7F2;font-size:8.5px;text-decoration:none;font-weight:600;display:grid;place-items:center;width:100%;height:100%}
+.d-web .img{top:34px;right:12px;width:24%;height:80px;background:var(--verde-tinte);border:1px dashed var(--linea-fuerte);animation:dwin 5.2s ease infinite;animation-delay:.6s}
+@keyframes dwin{0%{opacity:0;transform:translateY(8px)}12%,82%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(8px)}}
+/* tienda */
+.d-tienda .hora{top:10px;right:12px;font-size:10px;color:var(--tinta-3)}
+.d-tienda .prod{top:30px;left:14px;width:70px;height:58px;border:1px solid var(--linea-fuerte);background:var(--carta)}
+.d-tienda .prod b{position:static;display:block;margin:7px;width:54px;height:24px;background:var(--verde-tinte-2)}
+.d-tienda .prod s{position:static;display:block;margin:0 7px;font-size:8.5px;color:var(--tinta-2);text-decoration:none}
+.d-tienda .add{top:96px;left:14px;width:70px;height:17px;background:var(--verde);color:#F4F7F2;font-size:8px;font-weight:600;display:grid;place-items:center;animation:dtap 5.2s ease infinite}
+@keyframes dtap{0%,20%{transform:scale(1)}24%{transform:scale(.93)}28%,100%{transform:scale(1)}}
+.d-tienda .tick{left:100px;top:38px;font-size:9.5px;color:var(--tinta-2);opacity:0;animation:dstep 5.2s ease infinite}
+.d-tienda .t1{animation-delay:1.5s}
+.d-tienda .t2{top:58px;animation-delay:2.3s}
+.d-tienda .t3{top:78px;color:var(--verde);font-weight:600;animation-delay:3.1s}
+@keyframes dstep{0%,28%{opacity:0;transform:translateX(-5px)}36%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+/* reservas */
+.d-res .cab{top:12px;left:14px;font-size:9px;color:var(--tinta-3);letter-spacing:.1em}
+.d-res .slot{width:34px;height:22px;border:1px solid var(--linea-fuerte);background:var(--carta)}
+.d-res .slot.lleno{animation:dslot 6s ease infinite}
+@keyframes dslot{0%{background:var(--carta)}14%,86%{background:var(--verde);border-color:var(--verde)}98%,100%{background:var(--carta)}}
+.d-res .ok{bottom:12px;left:14px;font-size:10px;color:var(--verde);font-weight:600;opacity:0;animation:dstep 6s ease infinite;animation-delay:2.8s}
+/* app / sistema */
+.d-app .kpi{top:12px;left:14px;font-size:9px;color:var(--tinta-3);letter-spacing:.08em}
+.d-app .num{top:23px;left:14px;font-size:19px;font-weight:600;color:var(--tinta);font-family:'Archivo';font-variation-settings:'wdth' 112}
+.d-app .colg{bottom:12px;width:24px;background:var(--verde-tinte-2);border-top:2px solid var(--verde);transform-origin:bottom;animation:dbar 5.2s ease infinite}
+.d-app .c1{left:14px;height:30px;animation-delay:.1s}
+.d-app .c2{left:45px;height:46px;animation-delay:.25s}
+.d-app .c3{left:76px;height:38px;animation-delay:.4s}
+.d-app .c4{left:107px;height:60px;animation-delay:.55s}
+.d-app .c5{left:138px;height:70px;animation-delay:.7s}
+@keyframes dbar{0%{transform:scaleY(0)}18%,84%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
+.d-app .fila{right:12px;width:26%;height:8px;background:var(--linea);animation:dwin 5.2s ease infinite}
+.d-app .f1{top:34px;animation-delay:.5s}.d-app .f2{top:49px;animation-delay:.65s}
+.d-app .f3{top:64px;animation-delay:.8s}.d-app .f4{top:79px;animation-delay:.95s}
+/* automatización */
+.d-auto .msj{max-width:70%;padding:6px 9px;font-size:9.5px;line-height:1.45;opacity:0;font-family:'Instrument Sans'}
+.d-auto .in{top:14px;left:12px;background:var(--carta);border:1px solid var(--linea-fuerte);color:var(--tinta);animation:dstep 5.6s ease infinite;animation-delay:.3s}
+.d-auto .outm{top:56px;right:12px;background:var(--verde);color:#F4F7F2;animation:dstep 5.6s ease infinite;animation-delay:1.6s}
+.d-auto .meta{bottom:10px;right:12px;font-size:8.5px;color:var(--tinta-3);opacity:0;animation:dstep 5.6s ease infinite;animation-delay:2.4s}
+.d-auto .meta i{font-style:normal;color:var(--verde)}
+/* identidad */
+.d-id .f1c{top:34px;left:34%;width:34px;height:34px;border-radius:50%;background:var(--verde);animation:djoin 5.5s ease infinite}
+.d-id .f2c{top:34px;right:34%;width:34px;height:34px;background:var(--verde-tinte-2);border:1.5px solid var(--verde);animation:djoin2 5.5s ease infinite}
+@keyframes djoin{0%{transform:translateX(-30px);opacity:0}18%,85%{transform:none;opacity:1}97%,100%{transform:translateX(-30px);opacity:0}}
+@keyframes djoin2{0%{transform:translateX(30px);opacity:0}18%,85%{transform:none;opacity:1}97%,100%{transform:translateX(30px);opacity:0}}
+.d-id .wm{top:86px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.3em;color:var(--tinta-2);opacity:0;animation:dstep 5.5s ease infinite;animation-delay:1.2s}
+.d-id .wl{top:104px;left:38%;right:38%;height:1.5px;background:var(--linea-fuerte);opacity:0;animation:dstep 5.5s ease infinite;animation-delay:1.5s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .demo .blq,.demo .img,.demo .tick,.demo .msj,.demo .meta,.demo .ok,.demo .wm,.demo .wl{opacity:1;transform:none}
+  .demo .colg{transform:scaleY(1)}
+  .demo .slot.lleno{background:var(--verde);border-color:var(--verde)}
+  .traza{stroke-dashoffset:0}.nodo-in{opacity:1}
+}
+
+/* ============================================================
+   IMPRESIÓN — la pantalla 3 funciona como propuesta en papel
+   ============================================================ */
+@media print{
+  body{background:#fff;color:#111;padding:0}
+  header,.barra,.prop-ctas,.reiniciar,.no-print{display:none !important}
+  .totales{background:#fff;color:#111;border:1px solid #999}
+  .mapa,.ledger{box-shadow:none;border-color:#bbb}
+  main{padding:10mm 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="logo-box">LOGO</div>
+    <a class="volver" href="index.html">← Volver</a>
+    <div class="prog" id="prog" role="list" aria-label="Progreso"></div>
+    <div style="width:34px" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<div class="barra" id="barra" hidden>
+  <div class="barra-in" id="barra-in"></div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN — editá acá precios, tasa de cambio y contacto.
+   Todos los precios en dólares (USD). "m" = costo mensual.
+   ============================================================ */
+const CFG = {
+  tasaARS: 1480,          // 1 US$ en pesos — actualizar acá
+  whatsapp: '',           // ej: '5491122334455' — si queda vacío se usa el mail
+  email: 'mobdy360@gmail.com',
+  agencia: '[Nombre de la agencia]',
+};
+
+const RUBROS = ['Gastronomía','Comercio','Servicios','Salud','Estética','Educación','Industria','Otro'];
+
+/* Objetivos del modo guiado → qué servicios preseleccionan */
+const OBJETIVOS = [
+  {id:'encontrar', n:'Que te encuentren y te elijan', d:'Una web clara que trabaja de vendedor silencioso.'},
+  {id:'vender',    n:'Vender por internet',           d:'Catálogo, pagos y envíos sin atender el teléfono.'},
+  {id:'responder', n:'Responder al instante',         d:'Consultas contestadas en segundos, incluso de noche.'},
+  {id:'agenda',    n:'Agenda llena sin llamados',     d:'Turnos y reservas que se toman y confirman solos.'},
+  {id:'orden',     n:'La operación en un solo lugar', d:'Ventas, stock y clientes fuera de las planillas.'},
+];
+
+const CATALOGO = {
+  web:{
+    n:'Sitio web', demo:'d-web', desde:450,
+    d:'Tu negocio explicado con claridad, rápido y desde cualquier celular.',
+    out:'El cliente llega con la mitad de la decisión tomada.',
+    tiers:[
+      {id:'landing',   n:'Landing de conversión', p:450,  d:'Una página, un objetivo: que te contacten.'},
+      {id:'comercial', n:'Sitio comercial',       p:850,  d:'Hasta 6 secciones, con cotizador o consultas.'},
+      {id:'medida',    n:'A medida',              p:1600, d:'Arquitectura propia e integraciones. Precio base.'},
+    ],
+    extras:[
+      {id:'idioma',  n:'Segundo idioma',                 p:180},
+      {id:'blog',    n:'Blog / novedades',               p:150},
+      {id:'gestion', n:'Editor para cargar contenido vos mismo', p:200},
+    ],
+  },
+  tienda:{
+    n:'Tienda online', demo:'d-tienda', desde:900,
+    d:'Catálogo, stock, medios de pago y envíos en un mismo lugar.',
+    out:'Vendés a las 3 de la mañana sin que suene tu teléfono.',
+    tiers:[
+      {id:'base',     n:'Tienda base',     p:900,  d:'Catálogo + pagos + envíos, lista para vender.'},
+      {id:'completa', n:'Tienda completa', p:1500, d:'Cupones, mayorista/minorista, facturación conectada.'},
+    ],
+    rango:{
+      l:'Tamaño del catálogo', unidad:'productos',
+      stops:[{n:'Hasta 50',p:0},{n:'Hasta 300',p:150},{n:'Más de 300',p:320}],
+      d:'La carga inicial del catálogo la hacemos nosotros.',
+    },
+  },
+  reservas:{
+    n:'Turnos y reservas', demo:'d-res', desde:500,
+    d:'Tus clientes eligen día y hora; el sistema confirma, recuerda y reagenda.',
+    out:'La agenda se llena mientras atendés al que tenés enfrente.',
+    base:500,
+    extras:[
+      {id:'sena',   n:'Cobro de seña online al reservar', p:120},
+      {id:'multi',  n:'Varias sucursales o profesionales', p:160},
+    ],
+  },
+  app:{
+    n:'App / sistema interno', demo:'d-app', desde:2400,
+    d:'Software hecho para cómo trabaja tu negocio — no al revés.',
+    out:'Dejás de administrar la empresa en diez planillas distintas.',
+    multi:[
+      {id:'panel',    n:'Panel de gestión',    p:2400, d:'Ventas, stock, clientes y reportes en un tablero.'},
+      {id:'clientes', n:'App para tus clientes', p:2900, d:'Pedidos, seguimiento o fidelización con tu marca.'},
+      {id:'equipo',   n:'App para tu equipo',  p:2600, d:'Órdenes de trabajo, rutas o partes desde el celular.'},
+    ],
+    nota:'Precios base de referencia — el valor final se define por alcance, por escrito.',
+  },
+  auto:{
+    n:'Automatizaciones', demo:'d-auto', desde:180,
+    d:'Lo repetitivo se resuelve solo, con tu criterio adentro. Elegí los flujos que te sacan horas.',
+    out:'Recuperás horas por semana de trabajo administrativo.',
+    multi:[
+      {id:'whats',    n:'Respuestas automáticas de WhatsApp', p:220, d:'Consultas frecuentes contestadas en segundos, 24/7.'},
+      {id:'presu',    n:'Presupuestos automáticos',           p:260, d:'El cliente pide, el sistema calcula y envía.'},
+      {id:'record',   n:'Recordatorios y avisos',             p:180, d:'Turnos, vencimientos y seguimientos sin agenda manual.'},
+      {id:'datos',    n:'Carga de datos y facturación',       p:300, d:'Pedidos y comprobantes que se registran solos.'},
+      {id:'integrar', n:'Conectar sistemas entre sí',         p:350, d:'Tienda, stock y contabilidad hablando el mismo idioma.'},
+    ],
+  },
+  identidad:{
+    n:'Identidad de marca', demo:'d-id', desde:380,
+    d:'Logo, paleta y sistema visual coherente para todo lo que construyas después.',
+    out:'Tu marca se ve del tamaño de lo que ya es tu negocio.',
+    base:380,
+    extras:[{id:'manual', n:'Manual de marca para tu equipo y proveedores', p:150}],
+  },
+};
+
+const SOPORTE = [
+  {n:'Sin soporte', p:0,   d:'Recibís todo funcionando y a tu nombre. Volvés cuando quieras.'},
+  {n:'Esencial',    p:60,  d:'Seguridad, respaldos y monitoreo. Tu sistema nunca queda solo.'},
+  {n:'Activo',      p:140, d:'Esencial + horas de cambios y mejoras todos los meses.'},
+  {n:'Socio',       p:320, d:'Prioridad total: evolución continua, reportes y reuniones de mejora.'},
+];
+
+/* qué preselecciona cada objetivo */
+const MAPA_OBJ = {
+  encontrar:(s)=>{ s.web.on=true; s.web.tier='comercial'; s.identidad.on=true; },
+  vender:   (s)=>{ s.tienda.on=true; agAuto(s,'whats'); },
+  responder:(s)=>{ agAuto(s,'whats'); agAuto(s,'presu'); },
+  agenda:   (s)=>{ s.reservas.on=true; agAuto(s,'record'); },
+  orden:    (s)=>{ if(!s.app.tipos.length) s.app.tipos=['panel']; s.app.on=true; agAuto(s,'datos'); },
+};
+function agAuto(s,f){ if(!s.auto.flows.includes(f)) s.auto.flows.push(f); }
+
+/* ============================================================
+   ESTADO
+   ============================================================ */
+function nuevoSel(){
+  return {
+    web:{on:false, tier:'comercial', extras:[]},
+    tienda:{on:false, tier:'base', rango:0},
+    reservas:{on:false, extras:[]},
+    app:{on:false, tipos:[]},
+    auto:{flows:[]},
+    identidad:{on:false, extras:[]},
+    soporte:0,
+    _tocado:false,   /* true cuando el dueño editó a mano: no re-aplicar sugerencias */
+  };
+}
+function nuevaMarca(i){
+  return { id:'m'+Math.random().toString(36).slice(2,8), nombre:'', rubro:'', objetivos:[], sel:nuevoSel() };
+}
+let state = { paso:1, moneda:'USD', marcaActiva:null, marcas:[nuevaMarca()] };
+
+const LS='cotizador-v1';
+function guardar(){ try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){} }
+(function restaurar(){
+  try{
+    const s = JSON.parse(localStorage.getItem(LS));
+    if(s && Array.isArray(s.marcas) && s.marcas.length) state = s;
+  }catch(e){}
+})();
+
+/* ============================================================
+   CÁLCULO
+   ============================================================ */
+function itemsMarca(m){
+  const s=m.sel, its=[];
+  if(s.web.on){
+    const t=CATALOGO.web.tiers.find(t=>t.id===s.web.tier);
+    its.push({k:'web', n:'Sitio web · '+t.n, p:t.p});
+    s.web.extras.forEach(id=>{ const e=CATALOGO.web.extras.find(e=>e.id===id); its.push({k:'web', n:'+ '+e.n, p:e.p, sub:true}); });
+  }
+  if(s.tienda.on){
+    const t=CATALOGO.tienda.tiers.find(t=>t.id===s.tienda.tier);
+    const r=CATALOGO.tienda.rango.stops[s.tienda.rango];
+    its.push({k:'tienda', n:'Tienda online · '+t.n, p:t.p, det:r.n+' productos'});
+    if(r.p) its.push({k:'tienda', n:'+ Catálogo '+r.n.toLowerCase(), p:r.p, sub:true});
+  }
+  if(s.reservas.on){
+    its.push({k:'reservas', n:'Turnos y reservas', p:CATALOGO.reservas.base});
+    s.reservas.extras.forEach(id=>{ const e=CATALOGO.reservas.extras.find(e=>e.id===id); its.push({k:'reservas', n:'+ '+e.n, p:e.p, sub:true}); });
+  }
+  if(s.app.on && s.app.tipos.length){
+    s.app.tipos.forEach(id=>{ const t=CATALOGO.app.multi.find(t=>t.id===id); its.push({k:'app', n:t.n, p:t.p, det:'precio base, por alcance'}); });
+  }
+  s.auto.flows.forEach(id=>{ const f=CATALOGO.auto.multi.find(f=>f.id===id); its.push({k:'auto', n:'Automatización · '+f.n, p:f.p}); });
+  if(s.identidad.on){
+    its.push({k:'identidad', n:'Identidad de marca', p:CATALOGO.identidad.base});
+    s.identidad.extras.forEach(id=>{ const e=CATALOGO.identidad.extras.find(e=>e.id===id); its.push({k:'identidad', n:'+ '+e.n, p:e.p, sub:true}); });
+  }
+  return its;
+}
+function costoMarca(m){
+  const its=itemsMarca(m);
+  return {
+    items:its,
+    unico: its.reduce((a,i)=>a+i.p,0),
+    mensual: SOPORTE[m.sel.soporte].p,
+  };
+}
+function totales(){
+  let unico=0, mensual=0, piezas=0;
+  state.marcas.forEach(m=>{ const c=costoMarca(m); unico+=c.unico; mensual+=c.mensual; piezas+=c.items.filter(i=>!i.sub).length; });
+  return {unico, mensual, piezas};
+}
+function fmt(usd, mes){
+  let v, sim;
+  if(state.moneda==='ARS'){ v=Math.round(usd*CFG.tasaARS/1000)*1000; sim='$ '; }
+  else { v=usd; sim='US$ '; }
+  return sim + v.toLocaleString('es-AR') + (mes?' /mes':'');
+}
+function nombreMarca(m,i){ return m.nombre.trim() || 'Marca '+(i+1); }
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const $main=document.getElementById('main');
+const $prog=document.getElementById('prog');
+const $barra=document.getElementById('barra');
+const $barraIn=document.getElementById('barra-in');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render(){
+  renderProg();
+  if(state.paso===1) renderPaso1();
+  else if(state.paso===2) renderPaso2();
+  else renderPaso3();
+  renderBarra();
+  guardar();
+}
+function irA(p){
+  state.paso=p;
+  if(p===2 && !state.marcas.find(m=>m.id===state.marcaActiva)) state.marcaActiva=state.marcas[0].id;
+  render();
+  scrollTo({top:0, behavior:'auto'});
+}
+
+/* ---------- progreso ---------- */
+function renderProg(){
+  const pasos=[[1,'MARCAS'],[2,'SERVICIOS'],[3,'PROPUESTA']];
+  $prog.innerHTML = pasos.map(([n,t],i)=>{
+    const cls = n===state.paso?'act' : n<state.paso?'hecho':'';
+    const btn = n<state.paso;
+    return (i?`<span class="prog-l ${n<=state.paso?'hecho':''}"></span>`:'') +
+      `<${btn?'button':'div'} class="prog-p ${cls}" role="listitem" ${btn?`data-ir="${n}"`:''} aria-current="${n===state.paso?'step':'false'}">
+        <span class="pn">${n<state.paso?'✓':'0'+n}</span><span class="pt">${t}</span>
+      </${btn?'button':'div'}>`;
+  }).join('');
+  $prog.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>irA(+b.dataset.ir));
+}
+
+/* ---------- paso 1 ---------- */
+function renderPaso1(){
+  $main.innerHTML = `
+  <div class="kicker">Paso 1 de 3 · Tus negocios</div>
+  <h1 class="p-t">¿Para qué marcas armamos la propuesta?</h1>
+  <p class="p-d">Cada marca elige lo suyo y el total se ve junto. Si no tenés claro qué necesita, marcá <b>objetivos</b> y te sugerimos el sistema — después lo ajustás vos.</p>
+
+  <div class="marcas">
+    ${state.marcas.map((m,i)=>`
+    <div class="marca-card" data-m="${m.id}">
+      <div class="marca-head">
+        <span class="marca-idx">M·${i+1}</span>
+        <input class="marca-nombre" type="text" maxlength="40" placeholder="Nombre de la marca o negocio"
+               value="${esc(m.nombre)}" aria-label="Nombre de la marca ${i+1}">
+        ${state.marcas.length>1?`<button class="quitar" data-q="${m.id}">Quitar ✕</button>`:''}
+      </div>
+      <div class="marca-body">
+        <div>
+          <span class="campo-l">Rubro</span>
+          <div class="chips">
+            ${RUBROS.map(r=>`<button class="chip" data-r="${r}" aria-pressed="${m.rubro===r}">${r}</button>`).join('')}
+          </div>
+        </div>
+        <div>
+          <span class="campo-l">¿Qué querés lograr? — opcional, podés marcar varios</span>
+          <div class="objetivos">
+            ${OBJETIVOS.map(o=>`
+            <button class="obj" data-o="${o.id}" aria-pressed="${m.objetivos.includes(o.id)}">
+              <span class="ck">${m.objetivos.includes(o.id)?'✓':''}</span>
+              <span><b>${o.n}</b><span>${o.d}</span></span>
+            </button>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`).join('')}
+    <button class="agregar" id="agregar">+ Agregar otra marca o negocio</button>
+  </div>
+  <p class="nota-directo">¿Ya sabés exactamente qué necesitás? Dejá los objetivos sin marcar y elegí directo del catálogo en el paso siguiente.</p>`;
+
+  /* eventos */
+  $main.querySelectorAll('.marca-card').forEach(card=>{
+    const m = state.marcas.find(x=>x.id===card.dataset.m);
+    card.querySelector('.marca-nombre').addEventListener('input', e=>{ m.nombre=e.target.value; guardar(); });
+    card.querySelectorAll('[data-r]').forEach(ch=>ch.onclick=()=>{
+      m.rubro = m.rubro===ch.dataset.r ? '' : ch.dataset.r;
+      card.querySelectorAll('[data-r]').forEach(c=>c.setAttribute('aria-pressed', c.dataset.r===m.rubro));
+      guardar();
+    });
+    card.querySelectorAll('[data-o]').forEach(ob=>ob.onclick=()=>{
+      const id=ob.dataset.o, ix=m.objetivos.indexOf(id);
+      ix>=0 ? m.objetivos.splice(ix,1) : m.objetivos.push(id);
+      const on=m.objetivos.includes(id);
+      ob.setAttribute('aria-pressed',on);
+      ob.querySelector('.ck').textContent = on?'✓':'';
+      guardar();
+    });
+    const q=card.querySelector('[data-q]');
+    if(q) q.onclick=()=>{ state.marcas = state.marcas.filter(x=>x.id!==q.dataset.q); render(); };
+  });
+  document.getElementById('agregar').onclick=()=>{ state.marcas.push(nuevaMarca()); render();
+    const inputs=$main.querySelectorAll('.marca-nombre'); inputs[inputs.length-1].focus(); };
+}
+
+/* al pasar al paso 2: aplicar sugerencias de objetivos (solo si no tocó a mano) */
+function aplicarObjetivos(){
+  state.marcas.forEach(m=>{
+    if(m.sel._tocado) return;
+    const s=nuevoSel();
+    m.objetivos.forEach(o=>{ if(MAPA_OBJ[o]) MAPA_OBJ[o](s); });
+    s._tocado=false;
+    m.sel = Object.assign(m.sel, s);
+  });
+}
+function sugeridos(m){
+  /* qué servicios marca la sugerencia, para la etiqueta "SUGERIDO" */
+  const s=nuevoSel();
+  m.objetivos.forEach(o=>{ if(MAPA_OBJ[o]) MAPA_OBJ[o](s); });
+  const set=new Set();
+  if(s.web.on)set.add('web'); if(s.tienda.on)set.add('tienda'); if(s.reservas.on)set.add('reservas');
+  if(s.app.on)set.add('app'); if(s.auto.flows.length)set.add('auto'); if(s.identidad.on)set.add('identidad');
+  return set;
+}
+
+/* ---------- paso 2 ---------- */
+function marcaActiva(){ return state.marcas.find(m=>m.id===state.marcaActiva) || state.marcas[0]; }
+
+function renderPaso2(){
+  const m = marcaActiva();
+  state.marcaActiva = m.id;
+  const i = state.marcas.indexOf(m);
+  const sug = sugeridos(m);
+  const s = m.sel;
+
+  const demos={
+    'd-web':`<div class="demo d-web" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="blq b1"></div><div class="blq b2"></div><div class="blq b3"></div><div class="blq b4"><s>CONSULTAR</s></div><div class="img"></div></div>`,
+    'd-tienda':`<div class="demo d-tienda" aria-hidden="true"><span class="hora">03:12 AM</span><div class="prod"><b></b><s>$ 48.900</s></div><div class="add">COMPRAR</div><span class="tick t1">→ Pedido recibido</span><span class="tick t2">→ Stock actualizado</span><span class="tick t3">✓ Pago acreditado</span></div>`,
+    'd-res':`<div class="demo d-res" aria-hidden="true"><span class="cab">ESTA SEMANA</span>
+      ${[0,1,2,3,4,5,6,7].map(n=>`<div class="slot ${n%3!==2?'lleno':''}" style="top:${30+Math.floor(n/4)*30}px;left:${14+(n%4)*42}px;animation-delay:${.3+n*.28}s"></div>`).join('')}
+      <span class="ok">✓ Reserva confirmada — se envió recordatorio</span></div>`,
+    'd-app':`<div class="demo d-app" aria-hidden="true"><span class="kpi">VENTAS DEL MES</span><span class="num">$ 4.2M</span><div class="colg c1"></div><div class="colg c2"></div><div class="colg c3"></div><div class="colg c4"></div><div class="colg c5"></div><div class="fila f1"></div><div class="fila f2"></div><div class="fila f3"></div><div class="fila f4"></div></div>`,
+    'd-auto':`<div class="demo d-auto" aria-hidden="true"><div class="msj in">Hola, ¿tienen stock del modelo grande? ¿Cuánto sale?</div><div class="msj outm">¡Hola! Sí, hay stock. Sale $ 48.900 y llega en 48 hs. ¿Te reservo uno?</div><span class="meta">Respondido en 4 segundos · 22:41 <i>✓✓</i></span></div>`,
+    'd-id':`<div class="demo d-id" aria-hidden="true"><div class="f1c"></div><div class="f2c"></div><span class="wm">TU MARCA</span><div class="wl"></div></div>`,
+  };
+
+  const servicio=(key,c,cuerpoOps,on)=>`
+    <div class="serv ${on?'on':''}" data-s="${key}">
+      <div class="serv-top">
+        <div class="serv-demo">${sug.has(key)?'<span class="sug">SUGERIDO</span>':''}${demos[c.demo]}</div>
+        <div class="serv-info">
+          <div class="serv-h">
+            <h3>${c.n}</h3>
+            <span class="serv-desde">desde <b>${fmt(c.desde)}</b></span>
+            <button class="sw" role="switch" aria-checked="${on}" data-sw="${key}" aria-label="Incluir ${c.n}"></button>
+          </div>
+          <p>${c.d}</p>
+          <div class="out">${c.out}</div>
+        </div>
+      </div>
+      ${on?`<div class="serv-ops">${cuerpoOps}</div>`:''}
+    </div>`;
+
+  const tiers=(key,lista,act)=>`
+    <div><span class="ops-l">Elegí el alcance</span>
+    <div class="tiers">${lista.map(t=>`
+      <button class="tier" data-t="${key}:${t.id}" aria-pressed="${act===t.id}">
+        <b>${t.n}</b><span class="tp">${fmt(t.p)}</span><span>${t.d}</span>
+      </button>`).join('')}</div></div>`;
+
+  const checks=(key,lista,arr,titulo)=>`
+    <div><span class="ops-l">${titulo}</span>
+    <div class="checks">${lista.map(e=>`
+      <button class="check" data-c="${key}:${e.id}" aria-pressed="${arr.includes(e.id)}">
+        <span class="ck">${arr.includes(e.id)?'✓':''}</span>
+        <b>${e.n}${e.d?`<span style="display:block;font-size:12px;color:var(--tinta-2);font-weight:400">${e.d}</span>`:''}</b>
+        <span class="cp">+ ${fmt(e.p)}</span>
+      </button>`).join('')}</div></div>`;
+
+  const rangoTienda=()=>{
+    const r=CATALOGO.tienda.rango, st=r.stops[s.tienda.rango];
+    return `<div class="rango"><span class="ops-l">${r.l}</span>
+      <div class="rango-cap"><b id="rt-n">${st.n} ${r.unidad}</b><span class="rp" id="rt-p">${st.p?'+ '+fmt(st.p):'incluido'}</span></div>
+      <input type="range" min="0" max="${r.stops.length-1}" step="1" value="${s.tienda.rango}" id="rt" aria-label="${r.l}">
+      <span class="rango-desc">${r.d}</span></div>`;
+  };
+
+  const st=SOPORTE[s.soporte];
+  $main.innerHTML = `
+  <div class="kicker">Paso 2 de 3 · Servicios</div>
+  <h1 class="p-t">Armá el sistema de ${esc(nombreMarca(m,i))}.</h1>
+  <p class="p-d">Prendé lo que tu negocio necesita y ajustá el alcance. <b>Cada precio se suma al total de abajo, al instante.</b>${sug.size?' Lo marcado como <b>SUGERIDO</b> sale de tus objetivos — cambialo con libertad.':''}</p>
+
+  ${state.marcas.length>1?`<div class="tabs" role="tablist" aria-label="Marcas">
+    ${state.marcas.map((x,xi)=>{
+      const c=costoMarca(x);
+      return `<button class="tab" role="tab" aria-selected="${x.id===m.id}" data-tab="${x.id}">
+        ${esc(nombreMarca(x,xi))}${c.items.length?`<span class="cnt">${c.items.filter(it=>!it.sub).length}</span>`:''}
+      </button>`;}).join('')}
+  </div>`:''}
+
+  <div class="catalogo">
+    ${servicio('web',CATALOGO.web, tiers('web',CATALOGO.web.tiers,s.web.tier)+checks('web',CATALOGO.web.extras,s.web.extras,'Agregados útiles'), s.web.on)}
+    ${servicio('tienda',CATALOGO.tienda, tiers('tienda',CATALOGO.tienda.tiers,s.tienda.tier)+rangoTienda(), s.tienda.on)}
+    ${servicio('reservas',CATALOGO.reservas, checks('reservas',CATALOGO.reservas.extras,s.reservas.extras,'Agregados útiles'), s.reservas.on)}
+    ${servicio('app',CATALOGO.app, checks('app',CATALOGO.app.multi,s.app.tipos,'Qué construimos — podés combinar')+`<p style="font-size:12.5px;color:var(--tinta-3)">${CATALOGO.app.nota}</p>`, s.app.on)}
+    ${servicio('auto',CATALOGO.auto, checks('auto',CATALOGO.auto.multi,s.auto.flows,'Elegí tus flujos — cada uno se cotiza solo'), s.auto.on = s.auto.flows.length>0 || s.auto.on===true)}
+    ${servicio('identidad',CATALOGO.identidad, checks('identidad',CATALOGO.identidad.extras,s.identidad.extras,'Agregados útiles'), s.identidad.on)}
+  </div>
+
+  <div class="soporte-card">
+    <div class="soporte-head">
+      <h3>Soporte mensual para ${esc(nombreMarca(m,i))}</h3>
+      <span class="serv-desde" id="sop-p"><b>${st.p?fmt(st.p,true):'sin costo'}</b></span>
+    </div>
+    <p style="color:var(--tinta-2);font-size:14.5px;max-width:560px">Opcional y sin permanencia: se ajusta o cancela con 30 días de aviso.</p>
+    <div class="rango" style="margin-top:18px">
+      <div class="rango-cap"><b id="sop-n">${st.n}</b></div>
+      <input type="range" min="0" max="${SOPORTE.length-1}" step="1" value="${s.soporte}" id="sop" aria-label="Nivel de soporte mensual">
+      <span class="rango-desc" id="sop-d">${st.d}</span>
+    </div>
+  </div>`;
+
+  /* --- eventos paso 2 --- */
+  const toca=()=>{ s._tocado=true; };
+  $main.querySelectorAll('[data-tab]').forEach(t=>t.onclick=()=>{ state.marcaActiva=t.dataset.tab; render(); });
+
+  $main.querySelectorAll('[data-sw]').forEach(sw=>sw.onclick=()=>{
+    const k=sw.dataset.sw; toca();
+    if(k==='auto'){ if(s.auto.flows.length){ s.auto.flows=[]; s.auto.on=false; } else { s.auto.flows=['whats']; s.auto.on=true; } }
+    else if(k==='app'){ s.app.on=!s.app.on; if(s.app.on && !s.app.tipos.length) s.app.tipos=['panel']; }
+    else s[k].on=!s[k].on;
+    render();
+  });
+  $main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+    const [k,id]=b.dataset.t.split(':'); toca(); s[k].tier=id; render();
+  });
+  $main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+    const [k,id]=b.dataset.c.split(':'); toca();
+    const arr = k==='auto'?s.auto.flows : k==='app'?s.app.tipos : s[k].extras;
+    const ix=arr.indexOf(id); ix>=0?arr.splice(ix,1):arr.push(id);
+    if(k==='auto') s.auto.on = arr.length>0;
+    if(k==='app' && !arr.length) s.app.on=false;
+    render();
+  });
+  const rt=document.getElementById('rt');
+  if(rt) rt.addEventListener('input', ()=>{
+    toca(); s.tienda.rango=+rt.value;
+    const stp=CATALOGO.tienda.rango.stops[s.tienda.rango];
+    document.getElementById('rt-n').textContent=stp.n+' '+CATALOGO.tienda.rango.unidad;
+    document.getElementById('rt-p').textContent=stp.p?'+ '+fmt(stp.p):'incluido';
+    renderBarra(); guardar();
+  });
+  const sop=document.getElementById('sop');
+  sop.addEventListener('input', ()=>{
+    toca(); s.soporte=+sop.value;
+    const t=SOPORTE[s.soporte];
+    document.getElementById('sop-n').textContent=t.n;
+    document.getElementById('sop-d').textContent=t.d;
+    document.getElementById('sop-p').innerHTML='<b>'+(t.p?fmt(t.p,true):'sin costo')+'</b>';
+    renderBarra(); guardar();
+  });
+}
+
+/* ---------- paso 3 ---------- */
+function renderPaso3(){
+  const t=totales();
+  if(!t.piezas){
+    $main.innerHTML = `
+    <div class="kicker">Paso 3 de 3 · Tu propuesta</div>
+    <h1 class="p-t">Todavía no elegiste servicios.</h1>
+    <div class="vacio"><b>Tu propuesta está vacía</b>Volvé al catálogo y prendé lo que tu negocio necesita — el total se arma solo.</div>`;
+    return;
+  }
+
+  const letra={web:'W',tienda:'T',reservas:'R',app:'P',auto:'A',identidad:'I'};
+  const nombreNodo={web:'WEB',tienda:'TIENDA',reservas:'TURNOS',app:'SISTEMA',auto:'AUTOM.',identidad:'MARCA'};
+
+  /* --- mapa de nodos SVG --- */
+  const anchoM=300, alto=330, cy=158;
+  const nM=state.marcas.filter(m=>costoMarca(m).items.length || SOPORTE[m.sel.soporte].p).length || 1;
+  const marcasVis=state.marcas.filter(m=>costoMarca(m).items.length || SOPORTE[m.sel.soporte].p);
+  const vw=anchoM*marcasVis.length;
+  let svg='', delay=0;
+  marcasVis.forEach((m,mi)=>{
+    const cx=anchoM*mi+anchoM/2;
+    const c=costoMarca(m);
+    /* nodos: servicios agrupados + soporte */
+    const grupos=[...new Set(c.items.map(i=>i.k))];
+    if(SOPORTE[m.sel.soporte].p) grupos.push('soporte');
+    const R=96;
+    if(mi>0) svg+=`<path class="traza" style="animation-delay:${(delay+.2).toFixed(2)}s" d="M ${cx-anchoM} ${cy} C ${cx-anchoM/2} ${cy+46}, ${cx-anchoM/2} ${cy+46}, ${cx} ${cy}" stroke="var(--verde)" stroke-dasharray="4 5" fill="none" stroke-width="1.4"/>`;
+    grupos.forEach((g,gi)=>{
+      const a=(gi/grupos.length)*Math.PI*2 - Math.PI/2;
+      const nx=cx+Math.cos(a)*R, ny=cy+Math.sin(a)*R;
+      delay+=0.12;
+      const cant = g==='auto' ? m.sel.auto.flows.length : 0;
+      svg+=`
+      <line class="traza" style="animation-delay:${delay.toFixed(2)}s" x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="var(--linea-fuerte)" stroke-width="1.2"/>
+      <g class="nodo-in" style="animation-delay:${(delay+.25).toFixed(2)}s">
+        <circle cx="${nx}" cy="${ny}" r="15" fill="var(--carta)" stroke="${g==='soporte'?'var(--verde)':'var(--linea-fuerte)'}" ${g==='soporte'?'stroke-dasharray="3 3"':''}/>
+        <text x="${nx}" y="${ny+3.5}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--tinta-2)">${g==='soporte'?'S':letra[g]}</text>
+        <text x="${nx}" y="${ny + (ny>cy? 32 : -24)}" text-anchor="middle" font-size="8.5" letter-spacing=".08em" fill="var(--tinta-3)">${g==='soporte'?'SOPORTE':nombreNodo[g]}${cant>1?' ×'+cant:''}</text>
+      </g>`;
+    });
+    svg+=`
+    <g class="nodo-in" style="animation-delay:.1s">
+      <circle cx="${cx}" cy="${cy}" r="30" fill="var(--verde)"/>
+      <text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F4F7F2">M·${state.marcas.indexOf(m)+1}</text>
+      <text x="${cx}" y="${cy+52}" text-anchor="middle" font-size="10" letter-spacing=".08em" fill="var(--tinta)" font-weight="600">${esc(nombreMarca(m,state.marcas.indexOf(m)).toUpperCase().slice(0,22))}</text>
+    </g>`;
+  });
+
+  /* --- desglose --- */
+  const ledger = state.marcas.map((m,mi)=>{
+    const c=costoMarca(m);
+    if(!c.items.length && !c.mensual) return '';
+    return `
+    <div class="ledger-m">
+      <h3><i>M·${mi+1}</i>${esc(nombreMarca(m,mi))}${m.rubro?` <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--tinta-3);letter-spacing:.1em">· ${m.rubro.toUpperCase()}</span>`:''}</h3>
+      <table>
+        ${c.items.map(it=>`<tr><td ${it.sub?'class="det" style="padding-left:18px"':''}>${it.n}${it.det?` <span class="det">— ${it.det}</span>`:''}</td><td class="num">${fmt(it.p)}</td></tr>`).join('')}
+        ${c.mensual?`<tr><td>Soporte mensual · ${SOPORTE[m.sel.soporte].n}</td><td class="num mes">${fmt(c.mensual,true)}</td></tr>`:''}
+        <tr class="sub"><td>Subtotal ${esc(nombreMarca(m,mi))}</td><td class="num">${fmt(c.unico)}${c.mensual?`<div style="font-size:11px;color:var(--tinta-3)">+ ${fmt(c.mensual,true)}</div>`:''}</td></tr>
+      </table>
+    </div>`;
+  }).join('');
+
+  $main.innerHTML = `
+  <div class="kicker">Paso 3 de 3 · Tu propuesta</div>
+  <h1 class="p-t">Tu sistema, listo para arrancar.</h1>
+  <p class="p-d">Así queda el mapa de lo que elegiste. <b>Guardalo, imprimilo o mandalo</b> — y cuando quieras, lo repasamos juntos y arrancamos.</p>
+
+  <div class="prop-grid">
+    <div class="mapa">
+      <svg viewBox="0 0 ${vw} ${alto}" role="img" aria-label="Mapa del sistema elegido: ${t.piezas} servicios en ${marcasVis.length} marca(s)">${svg}</svg>
+      <div class="cap"><span>SISTEMA · ${marcasVis.length} MARCA${marcasVis.length>1?'S':''} · ${t.piezas} PIEZA${t.piezas>1?'S':''}</span><span>VALORES DE REFERENCIA — EL ALCANCE FINAL SE CIERRA POR ESCRITO</span></div>
+    </div>
+
+    <div class="ledger">${ledger}</div>
+
+    <div class="totales">
+      <div class="tot-head">
+        <div class="kicker" style="color:inherit;opacity:.8">Inversión total</div>
+        <div class="moneda" role="group" aria-label="Moneda">
+          <button aria-pressed="${state.moneda==='USD'}" data-mon="USD">US$ DÓLAR</button>
+          <button aria-pressed="${state.moneda==='ARS'}" data-mon="ARS">$ PESO ARG</button>
+        </div>
+      </div>
+      <div class="tot-cifras">
+        <div class="cifra"><div class="cl">Desarrollo · pago único</div><div class="cv">${fmt(t.unico)}</div><div class="cs">${t.piezas} pieza${t.piezas>1?'s':''} de sistema</div></div>
+        <div class="cifra"><div class="cl">Para arrancar hoy · 50%</div><div class="cv">${fmt(Math.round(t.unico/2))}</div><div class="cs">el 50% restante, contra entrega</div></div>
+        <div class="cifra"><div class="cl">Soporte mensual</div><div class="cv">${t.mensual?fmt(t.mensual,true):'—'}</div><div class="cs">${t.mensual?'sin permanencia, con 30 días de aviso':'sin soporte contratado'}</div></div>
+      </div>
+      <p class="tot-nota">${state.moneda==='ARS'?`Convertido a pesos a una referencia de $ ${CFG.tasaARS.toLocaleString('es-AR')} por dólar. `:''}Valores de referencia: el número final se confirma por escrito en la reunión de alcance, antes de pagar nada.</p>
+    </div>
+
+    <div class="prop-ctas">
+      <a class="btn-main" id="enviar" href="#">Confirmar y coordinar el inicio <span class="arr">→</span></a>
+      <button class="btn-sec" onclick="print()">Descargar propuesta (PDF)</button>
+      <button class="btn-sec" data-volver>← Ajustar servicios</button>
+      <button class="reiniciar" id="reiniciar">Empezar de nuevo</button>
+    </div>
+  </div>`;
+
+  $main.querySelectorAll('[data-mon]').forEach(b=>b.onclick=()=>{ state.moneda=b.dataset.mon; render(); });
+  const volver=$main.querySelector('[data-volver]'); if(volver) volver.onclick=()=>irA(2);
+  document.getElementById('reiniciar').onclick=()=>{
+    if(confirm('¿Borrar todo y empezar de nuevo?')){ localStorage.removeItem(LS); state={paso:1,moneda:'USD',marcaActiva:null,marcas:[nuevaMarca()]}; render(); }
+  };
+  document.getElementById('enviar').onclick=(e)=>{
+    e.preventDefault();
+    const tt=totales();
+    const lineas=[`Hola, armé mi propuesta en el cotizador de ${CFG.agencia}:`,''];
+    state.marcas.forEach((m,mi)=>{
+      const c=costoMarca(m);
+      if(!c.items.length && !c.mensual) return;
+      lineas.push(`■ ${nombreMarca(m,mi)}${m.rubro?' ('+m.rubro+')':''}`);
+      c.items.forEach(it=>lineas.push(`   · ${it.n} — ${fmt(it.p)}`));
+      if(c.mensual) lineas.push(`   · Soporte ${SOPORTE[m.sel.soporte].n} — ${fmt(c.mensual,true)}`);
+      lineas.push('');
+    });
+    lineas.push(`TOTAL desarrollo: ${fmt(tt.unico)} (50% al inicio: ${fmt(Math.round(tt.unico/2))})`);
+    if(tt.mensual) lineas.push(`Soporte mensual: ${fmt(tt.mensual,true)}`);
+    lineas.push('','Quiero coordinar la reunión de alcance para arrancar.');
+    const txt=lineas.join('\n');
+    if(CFG.whatsapp) open('https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(txt),'_blank');
+    else location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Propuesta armada en el cotizador')+'&body='+encodeURIComponent(txt);
+  };
+}
+
+/* ---------- barra inferior ---------- */
+function renderBarra(){
+  if(state.paso===3){ $barra.hidden=true; return; }
+  $barra.hidden=false;
+  const t=totales();
+  const btn = state.paso===1
+    ? `<button class="btn-main" id="b-sig">Elegir servicios <span class="arr">→</span></button>`
+    : `<button class="btn-main" id="b-sig">Ver mi propuesta <span class="arr">→</span></button>`;
+  $barraIn.innerHTML = `
+    ${state.paso===2?'<button class="atras" id="b-atras">← Marcas</button>':''}
+    <div class="barra-tot">
+      <div class="bt"><span class="l">Desarrollo · único</span><span class="v">${fmt(t.unico)}</span></div>
+      <div class="bt"><span class="l">Soporte · mensual</span><span class="v">${t.mensual?fmt(t.mensual,true):'—'}</span></div>
+      ${t.piezas?`<div class="bt"><span class="l">Piezas</span><span class="v">${t.piezas}</span></div>`:''}
+    </div>
+    ${btn}`;
+  document.getElementById('b-sig').onclick=()=>{
+    if(state.paso===1){ aplicarObjetivos(); irA(2); }
+    else irA(3);
+  };
+  const atras=document.getElementById('b-atras');
+  if(atras) atras.onclick=()=>irA(1);
+}
+
+render();
+</script>
+</body>
+</html>
